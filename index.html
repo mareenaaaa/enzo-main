@@ -1,0 +1,537 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Enso 8 | Minimal Experience</title>
+    <meta name="description" content="A dark, premium, minimal landing page with a cinematic and interactive experience.">
+    
+    <!-- CSS Normalize/Reset for Consistency -->
+    <style>
+        *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+        html, body { 
+            width: 100%; 
+            height: 100%; 
+            overflow: hidden;
+            background-color: #000000;
+        }
+    </style>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@100;200;300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+    
+    <!-- Persistent Relative Path -->
+    <link rel="stylesheet" href="./style-v2.css">
+</head>
+<body>
+    <div id="video-container" style="position: fixed; top: 0; left: 0; width: 100vw; height: 100vh; z-index: 0; overflow: hidden; background: #000; display: flex; align-items: center; justify-content: center;">
+        <video id="bg-video" playsinline muted style="width: 100%; height: 100%; object-fit: cover;">
+            <!-- Source will be injected via JS -->
+        </video>
+    </div>
+    <div id="center-glow"></div>
+    <div id="mouse-glow"></div>
+    <div class="grain"></div>
+    
+    <div id="experience-trigger" style="cursor: default;">
+        <div id="hero-ui" class="hero-center">
+            <img id="stabilized-logo" class="logo-enso" src="./logo1.png" alt="Enso 8" style="pointer-events: none;">
+        </div>
+    </div>
+
+    <!-- Central Navigation -->
+    <nav id="center-nav" class="central-navigation">
+        <a href="#" class="nav-item hover-target" data-target="about-section">About Us</a>
+        <a href="#" class="nav-item hover-target" data-target="services-section">Services</a>
+        <a href="#" class="nav-item hover-target" data-target="portfolios-section">Portfolio</a>
+        <a href="#" class="nav-item hover-target" data-target="blogs-section">Blog</a>
+        <a href="#" class="nav-item hover-target" data-target="contact-section">Contact</a>
+    </nav>
+
+    <!-- UI Elements -->
+    <div id="status-label" style="position: absolute; bottom: 20px; left: 50%; transform: translateX(-50%); font-size: 9px; letter-spacing: 0.3em; opacity: 0; color: rgba(255,255,255,0.2); transition: opacity 1s;">ENSO SERIES 8 SYSTEM 1.0.4</div>
+
+    <!-- Dynamic Sections -->
+    <div id="about-section" class="scroll-section" style="opacity: 0; pointer-events: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; z-index: 50; background: transparent; overflow-y: auto; overflow-x: hidden;">
+        <header style="position: absolute; top: 0; width: 100%; display: flex; justify-content: space-between; align-items: center; padding: 20px 60px; z-index: 100; font-family: 'Montserrat', sans-serif;">
+            <div class="header-left">
+                <a href="#" class="brand-home-trigger hover-target" style="font-family: 'Montserrat', sans-serif; font-size: 1.1rem; letter-spacing: 0.1em; color: white; text-transform: lowercase; font-weight: 500; text-decoration: none;">enso 8</a>
+            </div>
+            <div class="header-right" style="display: flex; align-items: center; gap: 40px;">
+                <nav style="display: flex; gap: 30px; font-size: 0.7rem; letter-spacing: 0.1em; color: white; text-transform: capitalize; font-weight: 500;">
+                    <a href="#" class="nav-link hover-target" data-target="about-section" style="text-decoration: none; color: inherit;">About Us</a>
+                    <a href="#" class="nav-link hover-target" data-target="services-section" style="text-decoration: none; color: inherit;">Services</a>
+                    <a href="#" class="nav-link hover-target" data-target="portfolios-section" style="text-decoration: none; color: inherit;">Portfolio</a>
+                    <a href="#" class="nav-link hover-target" data-target="blogs-section" style="text-decoration: none; color: inherit;">Blogs</a>
+                    <a href="#" class="nav-link hover-target" data-target="contact-section" style="text-decoration: none; color: inherit;">Contact</a>
+                </nav>
+
+            </div>
+        </header>
+
+        <div class="about-content" style="display: flex; flex-direction: column; align-items: center; justify-content: center; width: 100%; padding: 0 24px; margin-top: 42vh; padding-bottom: 25vh; z-index: 10; box-sizing: border-box;">
+            <div class="manifesto-container" style="width: 100%; max-width: 720px; margin-left: auto; margin-right: auto; text-align: center; font-family: 'Montserrat', sans-serif;">
+                <p class="reveal-text" style="font-size: 1.05rem; font-weight: 300; line-height: 1.7; color: rgba(255, 255, 255, 0.6); letter-spacing: 0.3px; margin-bottom: 40px;">
+                    People don't buy advertising. They buy the feeling when a story becomes theirs. At Enso 8, we use technology for what it's good at and keep humans where they matter most. AI handles the speed, the testing, the optimisation. We turn data into direction, and direction into a story. We know when a clever line becomes a truthful one. When a message stops selling and starts belonging to your audience. That's the partnership. We are storytellers first. Technologists second. We don't automate emotion. We sharpen it. The result is work that doesn't shout for attention. It earns it. Great advertising doesn't announce itself. It simply works.
+                </p>
+                <div class="reveal-text" style="display: flex; justify-content: center; width: 100%;">
+                    <a href="#" id="meet-team-btn" class="hover-target" style="font-size: 0.75rem; letter-spacing: 0.3em; color: rgba(255, 255, 255, 0.65); text-decoration: none; text-transform: uppercase; border-bottom: 1px solid rgba(255,255,255,0.15); padding-bottom: 6px;">MEET THE TEAM <span style="margin-left: 5px;">&rarr;</span></a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+
+
+    <div id="services-section" class="scroll-section" style="opacity: 0; pointer-events: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; z-index: 50; background: transparent; display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 0 10%; font-family: 'Montserrat', sans-serif; color: white; text-align: center;">
+        <video id="services-loop-video" preload="auto" playsinline muted style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; object-fit: cover; z-index: -2; opacity: 0;">
+            <source src="./videos/horizontal utility loop.mp4" type="video/mp4">
+        </video>
+        <video id="services-bg-video" preload="auto" playsinline muted style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; object-fit: cover; z-index: -1;">
+            <source src="./videos/horizontal utility.mp4" type="video/mp4">
+        </video>
+        
+        <style>
+            .services-text-overlay {
+                position: absolute; top: 0; left: 0; width: 100%; height: 100%; z-index: 10; pointer-events: none;
+                font-family: 'Montserrat', sans-serif;
+                opacity: 0; /* Hidden during intro video */
+            }
+            .services-tagline {
+                position: absolute; top: 23.5%; width: 100%; text-align: center;
+                font-size: 0.8rem; letter-spacing: 0.15em; color: rgba(255,255,255,0.75);
+                font-weight: 400; text-transform: none;
+            }
+            .service-item {
+                position: absolute;
+                font-size: 0.75rem; letter-spacing: 0.15em; color: rgba(255,255,255,0.9);
+                font-weight: 500; text-transform: none;
+            }
+            .service-item .line {
+                height: 1px; background: rgba(255,255,255,0.3); margin-top: 8px; width: 35px;
+            }
+            .service-item.left-col { left: 26%; text-align: left; }
+            .service-item.right-col { right: 26%; text-align: right; }
+            .service-item.right-col .line { margin-left: auto; }
+            
+            .item-concept { top: 34%; }
+            .item-editing { top: 48%; }
+            .item-vfx { top: 62.5%; }
+            .item-colour { top: 77.5%; }
+            
+            .item-cinema { top: 41.5%; }
+            .item-sound { top: 56.5%; }
+            .item-3d { top: 69.5%; }
+        </style>
+        
+        <div class="services-text-overlay">
+            <header style="position: absolute; top: 0; width: 100%; display: flex; justify-content: space-between; align-items: center; padding: 20px 60px; z-index: 100; font-family: 'Montserrat', sans-serif; pointer-events: auto;">
+                <div class="header-left">
+                    <a href="#" class="brand-home-trigger hover-target" style="font-family: 'Montserrat', sans-serif; font-size: 1.1rem; letter-spacing: 0.1em; color: white; text-transform: lowercase; font-weight: 500; text-decoration: none;">enso 8</a>
+                </div>
+                <div class="header-right" style="display: flex; align-items: center; gap: 40px;">
+                    <nav style="display: flex; gap: 30px; font-size: 0.7rem; letter-spacing: 0.1em; color: white; text-transform: capitalize; font-weight: 500;">
+                        <a href="#" class="nav-item hover-target" data-target="about-section" style="text-decoration: none; color: inherit;">About Us</a>
+                        <a href="#" class="nav-item hover-target" data-target="portfolios-section" style="text-decoration: none; color: inherit;">Portfolio</a>
+                        <a href="#" class="nav-item hover-target" data-target="blogs-section" style="text-decoration: none; color: inherit;">Blogs</a>
+                        <a href="#" class="nav-item hover-target" data-target="contact-section" style="text-decoration: none; color: inherit;">Contact</a>
+                    </nav>
+                </div>
+            </header>
+
+            <div class="services-tagline">From concept to final frame — everything your campaign needs.</div>
+            
+            <div class="service-item left-col item-concept">
+                <div>Concept, Screenplay & Direction</div>
+                <div class="line"></div>
+            </div>
+            <div class="service-item left-col item-editing">
+                <div>Editing</div>
+                <div class="line"></div>
+            </div>
+            <div class="service-item left-col item-vfx">
+                <div>VFX</div>
+                <div class="line"></div>
+            </div>
+            <div class="service-item left-col item-colour">
+                <div>Colour Grading and DIT</div>
+                <div class="line"></div>
+            </div>
+            
+            <div class="service-item right-col item-cinema">
+                <div>Cinematography</div>
+                <div class="line"></div>
+            </div>
+            <div class="service-item right-col item-sound">
+                <div>Sound Design & Mixing</div>
+                <div class="line"></div>
+            </div>
+            <div class="service-item right-col item-3d">
+                <div>3D, 2D Animation & Motion Graphics</div>
+                <div class="line"></div>
+            </div>
+        </div>
+    </div>
+
+    <div id="portfolios-section" class="scroll-section" style="opacity: 0; pointer-events: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; z-index: 50; background: #000; overflow-y: auto; overflow-x: hidden; padding: 120px 0 100px 0;">
+        <header style="position: absolute; top: 0; width: 100%; display: flex; justify-content: space-between; align-items: center; padding: 20px 60px; z-index: 100; font-family: 'Montserrat', sans-serif;">
+            <div class="header-left">
+                <a href="#" class="brand-home-trigger hover-target" style="font-family: 'Montserrat', sans-serif; font-size: 1.1rem; letter-spacing: 0.1em; color: white; text-transform: lowercase; font-weight: 500; text-decoration: none;">enso 8</a>
+            </div>
+            <div class="header-right" style="display: flex; align-items: center; gap: 40px;">
+                <nav style="display: flex; gap: 30px; font-size: 0.7rem; letter-spacing: 0.1em; color: white; text-transform: capitalize; font-weight: 500;">
+                    <a href="#" class="nav-link hover-target" data-target="about-section" style="text-decoration: none; color: inherit;">About Us</a>
+                    <a href="#" class="nav-link hover-target" data-target="services-section" style="text-decoration: none; color: inherit;">Services</a>
+                    <a href="#" class="nav-link hover-target" data-target="portfolios-section" style="text-decoration: none; color: inherit;">Portfolio</a>
+                    <a href="#" class="nav-link hover-target" data-target="blogs-section" style="text-decoration: none; color: inherit;">Blogs</a>
+                    <a href="#" class="nav-link hover-target" data-target="contact-section" style="text-decoration: none; color: inherit;">Contact</a>
+                </nav>
+
+            </div>
+        </header>
+
+        <div class="portfolio-container" style="max-width: 1100px; margin: 0 auto; padding: 0 40px;">
+            <div class="portfolio-showcase-item" style="display: flex; align-items: center; justify-content: space-between; gap: 80px; margin-bottom: 25vh; opacity: 1;">
+                <div class="project-info" style="flex: 1.2; opacity: 1;">
+                    <div class="project-tags" style="font-family: 'Montserrat', sans-serif; font-size: 0.6rem; letter-spacing: 0.3em; color: var(--neon-blue); text-transform: uppercase; margin-bottom: 15px;">UI/UX • PRODUCT DESIGN</div>
+                    <h2 style="font-family: 'Montserrat', sans-serif; font-size: 2.2rem; margin-bottom: 25px; color: white; letter-spacing: 2px;">JBL M3 MAX</h2>
+                    <p style="font-family: 'Montserrat', sans-serif; font-size: 0.95rem; line-height: 1.7; color: rgba(255,255,255,0.6); margin-bottom: 35px; max-width: 450px;">
+                        A premium mobile interface designed for the next generation of audio control. We focused on tactile feedback and fluid animations to match JBL's sonic excellence.
+                    </p>
+                    <a href="#" class="hover-target" style="font-family: 'Montserrat', sans-serif; font-size: 0.7rem; letter-spacing: 0.2em; color: white; text-decoration: none; border-bottom: 1px solid rgba(255,255,255,0.2); padding-bottom: 5px;">VIEW CASE STUDY &rarr;</a>
+                </div>
+                <div class="project-visual" style="flex: 1; display: flex; justify-content: flex-end; opacity: 1;">
+                    <div class="phone-mockup-wrapper" style="position: relative; width: 280px; height: 570px;">
+                        <div class="phone-frame" style="position: absolute; inset: 0; border: 12px solid #1a1a1a; border-radius: 40px; box-shadow: 0 50px 100px rgba(0,0,0,0.8), 0 0 20px rgba(0,240,255,0.1); z-index: 2; pointer-events: none;"></div>
+                        <div class="phone-screen" style="position: absolute; inset: 12px; border-radius: 30px; overflow: hidden; background: #000; z-index: 1;">
+                            <video autoplay muted loop playsinline style="width: 100%; height: 100%; object-fit: cover;">
+                                <source src="./videos/vertical utility loop.mp4" type="video/mp4">
+                            </video>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="portfolio-showcase-item" style="display: flex; align-items: center; justify-content: space-between; gap: 80px; margin-bottom: 25vh; opacity: 1; flex-direction: row-reverse;">
+                <div class="project-info" style="flex: 1.2; opacity: 1;">
+                    <div class="project-tags" style="font-family: 'Montserrat', sans-serif; font-size: 0.6rem; letter-spacing: 0.3em; color: var(--neon-blue); text-transform: uppercase; margin-bottom: 15px;">APP DESIGN • E-COMMERCE</div>
+                    <h2 style="font-family: 'Montserrat', sans-serif; font-size: 2.2rem; margin-bottom: 25px; color: white; letter-spacing: 2px;">CLIKON SMART</h2>
+                    <p style="font-family: 'Montserrat', sans-serif; font-size: 0.95rem; line-height: 1.7; color: rgba(255,255,255,0.6); margin-bottom: 35px; max-width: 450px;">
+                        Redefining home appliance interaction through a minimal and intuitive mobile ecosystem. Smart living, simplified for the modern household.
+                    </p>
+                    <a href="#" class="hover-target" style="font-family: 'Montserrat', sans-serif; font-size: 0.7rem; letter-spacing: 0.2em; color: white; text-decoration: none; border-bottom: 1px solid rgba(255,255,255,0.2); padding-bottom: 5px;">VIEW CASE STUDY &rarr;</a>
+                </div>
+                <div class="project-visual" style="flex: 1; display: flex; justify-content: flex-start; opacity: 1;">
+                    <div class="phone-mockup-wrapper" style="position: relative; width: 280px; height: 570px;">
+                        <div class="phone-frame" style="position: absolute; inset: 0; border: 12px solid #1a1a1a; border-radius: 40px; box-shadow: 0 50px 100px rgba(0,0,0,0.8), 0 0 20px rgba(0,240,255,0.1); z-index: 2; pointer-events: none;"></div>
+                        <div class="phone-screen" style="position: absolute; inset: 12px; border-radius: 30px; overflow: hidden; background: #000; z-index: 1;">
+                            <video autoplay muted loop playsinline style="width: 100%; height: 100%; object-fit: cover;">
+                                <source src="./videos/vertical utility loop.mp4" type="video/mp4">
+                            </video>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="portfolio-showcase-item" style="display: flex; align-items: center; justify-content: space-between; gap: 80px; margin-bottom: 25vh; opacity: 1;">
+                <div class="project-info" style="flex: 1.2; opacity: 1;">
+                    <div class="project-tags" style="font-family: 'Montserrat', sans-serif; font-size: 0.6rem; letter-spacing: 0.3em; color: var(--neon-blue); text-transform: uppercase; margin-bottom: 15px;">BRANDING • ADVERTISING</div>
+                    <h2 style="font-family: 'Montserrat', sans-serif; font-size: 2.2rem; margin-bottom: 25px; color: white; letter-spacing: 2px;">ADIDAS X CULT</h2>
+                    <p style="font-family: 'Montserrat', sans-serif; font-size: 0.95rem; line-height: 1.7; color: rgba(255,255,255,0.6); margin-bottom: 35px; max-width: 450px;">
+                        A high-octane collaboration between sport and lifestyle. We created a visually aggressive digital campaign that pushed the boundaries of traditional urban athletics.
+                    </p>
+                    <a href="#" class="hover-target" style="font-family: 'Montserrat', sans-serif; font-size: 0.7rem; letter-spacing: 0.2em; color: white; text-decoration: none; border-bottom: 1px solid rgba(255,255,255,0.2); padding-bottom: 5px;">VIEW CASE STUDY &rarr;</a>
+                </div>
+                <div class="project-visual" style="flex: 1; display: flex; justify-content: flex-end; opacity: 1;">
+                    <div class="phone-mockup-wrapper" style="position: relative; width: 280px; height: 570px;">
+                        <div class="phone-frame" style="position: absolute; inset: 0; border: 12px solid #1a1a1a; border-radius: 40px; box-shadow: 0 50px 100px rgba(0,0,0,0.8), 0 0 20px rgba(0,240,255,0.1); z-index: 2; pointer-events: none;"></div>
+                        <div class="phone-screen" style="position: absolute; inset: 12px; border-radius: 30px; overflow: hidden; background: #000; z-index: 1;">
+                            <video autoplay muted loop playsinline style="width: 100%; height: 100%; object-fit: cover;">
+                                <source src="./videos/vertical utility loop.mp4" type="video/mp4">
+                            </video>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Meet The Team Section -->
+    <div id="team-section" class="scroll-section" style="opacity: 0; pointer-events: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; z-index: 60; background: #000; overflow: hidden; display: flex; flex-direction: column; align-items: center; justify-content: center; font-family: 'Montserrat', sans-serif;">
+        <header style="position: absolute; top: 0; width: 100%; display: flex; justify-content: space-between; align-items: center; padding: 20px 60px; z-index: 100;">
+            <div class="header-left">
+                <a href="#" class="brand-home-trigger hover-target" style="font-family: 'Montserrat', sans-serif; font-size: 1.1rem; letter-spacing: 0.1em; color: white; text-transform: lowercase; font-weight: 500; text-decoration: none;">enso 8</a>
+            </div>
+            <div class="header-right" style="display: flex; align-items: center; gap: 40px;">
+                <nav style="display: flex; gap: 30px; font-size: 0.7rem; letter-spacing: 0.1em; color: white; text-transform: capitalize; font-weight: 500;">
+                    <a href="#" class="nav-link hover-target" data-target="about-section" style="text-decoration: none; color: inherit;">About Us</a>
+                    <a href="#" class="nav-link hover-target" data-target="services-section" style="text-decoration: none; color: inherit;">Services</a>
+                    <a href="#" class="nav-link hover-target" data-target="portfolios-section" style="text-decoration: none; color: inherit;">Portfolio</a>
+                    <a href="#" class="nav-link hover-target" data-target="blogs-section" style="text-decoration: none; color: inherit;">Blogs</a>
+                    <a href="#" class="nav-link hover-target" data-target="contact-section" style="text-decoration: none; color: inherit;">Contact</a>
+                </nav>
+
+            </div>
+        </header>
+
+        <div class="team-bg-text">
+            <div class="meet">Meet</div>
+            <div class="the">The</div>
+            <div class="team">Team</div>
+        </div>
+
+        <div class="team-grid-container">
+            <div class="member hover-target" data-member="thaha" style="top: 12%; left: 40%;">
+                <div class="circle avatar" style="background-image: url('./images/Muhammed_Thaha_Jasmine.jpg');"></div>
+                <div class="info"><div class="name-text">Muhammed Thaha</div><span>CEO | VIDEO EDITOR</span></div>
+            </div>
+            <div class="member hover-target" data-member="mr" style="top: 12%; left: 55%;">
+                <div class="circle avatar" style="background-image: url('./images/M_R_Vishnuprasad_Generated.jpg');"></div>
+                <div class="info"><div class="name-text">M R</div><span>CREATIVE DIRECTOR</span></div>
+            </div>
+            <div class="member hover-target" data-member="bharath" style="top: 10%; left: 70%;">
+                <div class="circle avatar" style="background-image: url('./images/Bharath_R.jpg');"></div>
+                <div class="info"><div class="name-text">Bharath R</div><span>MANAGING DIRECTOR</span></div>
+            </div>
+            <div class="member hover-target" data-member="amal" style="top: 10%; left: 85%;">
+                <div class="circle avatar" style="background-image: url('./images/Amal_Krishna.png');"></div>
+                <div class="info"><div class="name-text">Amal Krishna</div><span>HEAD OF 3D</span></div>
+            </div>
+
+            <div class="member hover-target" data-member="nibu" style="top: 45%; left: 8%;">
+                <div class="circle avatar" style="background-image: url('./images/Nibu_Samuel.jpg');"></div>
+                <div class="info"><div class="name-text">Nibu Samuel</div><span>3D ANIMATOR</span></div>
+            </div>
+            <div class="member hover-target" data-member="prince" style="top: 45%; left: 23%;">
+                <div class="circle avatar" style="background-image: url('./images/Prince_Dirron_Gemini.jpg');"></div>
+                <div class="info"><div class="name-text">Prince Dirron</div><span>COO</span></div>
+            </div>
+            <div class="member hover-target" data-member="athul_s" style="top: 42%; left: 60%;">
+                <div class="circle avatar" style="background-image: url('./images/Athul_Sudakaran.png');"></div>
+                <div class="info"><div class="name-text">Athul Sudhakaran</div><span>EDITOR</span></div>
+            </div>
+            <div class="member hover-target" data-member="nandagopan" style="top: 42%; left: 80%;">
+                <div class="circle avatar" style="background-image: url('./images/Nandagopan_P.png');"></div>
+                <div class="info"><div class="name-text">Nandagopan P</div><span>SOUND ENGINEER</span></div>
+            </div>
+
+            <div class="member hover-target" data-member="gokul" style="top: 68%; left: 40%;">
+                <div class="circle avatar" style="background-image: url('./images/Gokul_R_Nadh.png');"></div>
+                <div class="info"><div class="name-text">Gokul R</div><span>SOUND DESIGNER</span></div>
+            </div>
+            <div class="member hover-target" data-member="adith" style="top: 68%; left: 55%;">
+                <div class="circle avatar" style="background-image: url('./images/Adith_C_Satheesh.png');"></div>
+                <div class="info"><div class="name-text">Adith C</div><span>3D GENERALIST</span></div>
+            </div>
+            <div class="member hover-target" data-member="akhil" style="top: 72%; left: 70%;">
+                <div class="circle avatar" style="background-image: url('./images/K_O_Akhil.png');"></div>
+                <div class="info"><div class="name-text">Akhil K</div><span>CINEMATOGRAPHER</span></div>
+            </div>
+            <div class="member hover-target" data-member="akshay" style="top: 72%; left: 85%;">
+                <div class="circle avatar" style="background-image: url('./images/Akshay_K_P.png');"></div>
+                <div class="info"><div class="name-text">Akshay K</div><span>CINEMATOGRAPHER</span></div>
+            </div>
+        </div>
+
+        <div class="social-icons-team">
+            <a href="#" class="hover-target"><i class="fab fa-facebook-f"></i></a>
+            <a href="#" class="hover-target"><i class="fab fa-instagram"></i></a>
+            <a href="#" class="hover-target"><i class="fab fa-twitter"></i></a>
+            <a href="#" class="hover-target"><i class="fab fa-whatsapp"></i></a>
+        </div>
+    </div>
+
+    <div id="team-detail-overlay">
+        <div class="detail-close-btn">&larr; BACK TO TEAM</div>
+        <div class="detail-content">
+            <div class="detail-visual">
+                <div class="detail-avatar-circle">
+                    <img id="detail-img" src="" alt="">
+                </div>
+            </div>
+            <div class="detail-info">
+                <h2 id="detail-name"></h2>
+                <h3 id="detail-role"></h3>
+                <p id="detail-bio"></p>
+            </div>
+        </div>
+    </div>
+
+    <div id="blogs-section" class="scroll-section" style="opacity: 0; pointer-events: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; z-index: 50; background: radial-gradient(circle at bottom left, #2a0a4a 0%, #000000 60%); overflow-y: auto; overflow-x: hidden; padding-bottom: 100px;">
+        <header style="position: absolute; top: 0; width: 100%; display: flex; justify-content: space-between; align-items: center; padding: 40px 60px; z-index: 100; font-family: 'Montserrat', sans-serif;">
+            <div class="header-left">
+                <a href="#" class="brand-home-trigger hover-target" style="font-family: 'Montserrat', sans-serif; font-size: 1.8rem; letter-spacing: 0.15em; color: white; text-transform: lowercase; font-weight: 300; text-decoration: none;">enso 8</a>
+            </div>
+            <div class="header-right" style="display: flex; align-items: center; gap: 40px;">
+                <nav style="display: flex; gap: 30px; font-size: 0.7rem; letter-spacing: 0.1em; color: white; text-transform: uppercase; font-weight: 500;">
+                    <a href="#" class="nav-item hover-target" data-target="about-section" style="text-decoration: none; color: inherit;">About Us</a>
+                    <a href="#" class="nav-item hover-target" data-target="services-section" style="text-decoration: none; color: inherit;">Services</a>
+                    <a href="#" class="nav-item hover-target" data-target="portfolios-section" style="text-decoration: none; color: inherit;">Portfolio</a>
+                    <a href="#" class="nav-item hover-target" data-target="blogs-section" style="text-decoration: none; color: inherit; opacity: 1; color: var(--neon-blue);">Blogs</a>
+                    <a href="#" class="nav-item hover-target" data-target="contact-section" style="text-decoration: none; color: inherit;">Contact</a>
+                </nav>
+
+            </div>
+        </header>
+
+        <div class="blogs-container">
+            <h1>Blogs</h1>
+            <div class="blog-grid">
+                <!-- Card 1 -->
+                <div class="blog-card hover-target" onclick="openBlogArticle()">
+                    <img src="./images/blog/1.jpg" class="blog-image">
+                    <div class="blog-content">
+                        <div class="blog-avatar"><img src="./images/blog/1.jpg" style="width:100%;height:100%;border-radius:50%;object-fit:cover;"></div>
+                        <h2 class="blog-title">What AI Does Well in Video Advertising</h2>
+                        <div class="blog-footer">
+                            <span><i class="fas fa-heart"></i> 142</span>
+                            <span><i class="fas fa-comment"></i> 12</span>
+                            <span><i class="fas fa-eye"></i> 305</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Card 2 -->
+                <div class="blog-card hover-target" onclick="openBlogArticle()">
+                    <img src="./images/blog/2.png" class="blog-image">
+                    <div class="blog-content">
+                        <div class="blog-avatar"><img src="./images/blog/2.png" style="width:100%;height:100%;border-radius:50%;object-fit:cover;"></div>
+                        <h2 class="blog-title">Automated Production Workflows in AI Advertising</h2>
+                        <div class="blog-footer">
+                            <span><i class="fas fa-heart"></i> 89</span>
+                            <span><i class="fas fa-comment"></i> 4</span>
+                            <span><i class="fas fa-eye"></i> 210</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Card 3 -->
+                <div class="blog-card hover-target" onclick="openBlogArticle()">
+                    <img src="./images/blog/3.jpg" class="blog-image">
+                    <div class="blog-content">
+                        <div class="blog-avatar"><img src="./images/blog/3.jpg" style="width:100%;height:100%;border-radius:50%;object-fit:cover;"></div>
+                        <h2 class="blog-title">Creative Optimisation & Performance Testing</h2>
+                        <div class="blog-footer">
+                            <span><i class="fas fa-heart"></i> 115</span>
+                            <span><i class="fas fa-comment"></i> 8</span>
+                            <span><i class="fas fa-eye"></i> 420</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Card 4 (Wide span-2) -->
+                <div class="blog-card span-2 hover-target" onclick="openBlogArticle()">
+                    <img src="./images/blog/4.jpg" class="blog-image">
+                    <div class="blog-content">
+                        <span class="blog-tag">ARTIFICIAL INTELLIGENCE</span>
+                        <h2 class="blog-title">AI on Video Advertising: What It Can Do, and What It Still Can't</h2>
+                        <p class="blog-desc">In video advertising, decisions are often made quickly and forgotten just as fast. With the rise of AI tools in video marketing, advertisers are increasingly relying on automation to streamline production, improve performance, and scale content across platforms.</p>
+                        
+                        <div class="blog-author-row">
+                            <div class="blog-avatar"><img src="./images/blog/4.jpg" style="width:100%;height:100%;border-radius:50%;object-fit:cover;"></div>
+                            <div class="blog-author-info">
+                                <span class="blog-author-name">Enso 8 Insights</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Card 5 -->
+                <div class="blog-card hover-target" onclick="openBlogArticle()">
+                    <img src="./images/blog/1.jpg" class="blog-image">
+                    <div class="blog-content">
+                        <div class="blog-avatar"><img src="./images/blog/1.jpg" style="width:100%;height:100%;border-radius:50%;object-fit:cover;"></div>
+                        <h2 class="blog-title">Where AI Falls Short: Originality and Cultural Insight</h2>
+                        <div class="blog-footer">
+                            <span><i class="fas fa-heart"></i> 204</span>
+                            <span><i class="fas fa-comment"></i> 21</span>
+                            <span><i class="fas fa-eye"></i> 580</span>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+        
+        <div class="blog-social-icons">
+            <a href="#" class="hover-target"><i class="fab fa-facebook-f"></i></a>
+            <a href="#" class="hover-target"><i class="fab fa-instagram"></i></a>
+            <a href="#" class="hover-target"><i class="fab fa-twitter"></i></a>
+            <a href="#" class="hover-target"><i class="fab fa-whatsapp"></i></a>
+        </div>
+    </div>
+    
+    <!-- Blog Article Overlay -->
+    <div id="blog-article-overlay" style="opacity: 0; pointer-events: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; z-index: 1000; background: #0a0a0a; overflow-y: auto; overflow-x: hidden; color: white;">
+        <div class="detail-close-btn" onclick="closeBlogArticle()">&larr; BACK TO BLOGS</div>
+        <div style="max-width: 800px; margin: 100px auto 100px auto; padding: 0 40px; font-family: 'Montserrat', sans-serif;">
+            <span style="display: block; font-size: 0.8rem; letter-spacing: 2px; color: var(--neon-blue); margin-bottom: 20px; text-transform: uppercase;">Artificial Intelligence</span>
+            <h1 style="font-size: 3rem; font-weight: 300; line-height: 1.2; margin-bottom: 40px;">AI on Video Advertising:<br>What It Can Do, and What It Still Can't</h1>
+            <p style="font-size: 1.2rem; font-style: italic; color: rgba(255,255,255,0.7); margin-bottom: 40px; border-left: 3px solid var(--neon-blue); padding-left: 20px;">
+                "The future of AI is not about replacing humans, it's about augmenting human capabilities" — Sunder Pichai, CEO of Google
+            </p>
+            <div style="font-size: 1.05rem; line-height: 1.8; color: rgba(255,255,255,0.85); font-weight: 300;">
+                <p style="margin-bottom: 25px;">In video advertising, decisions are often made quickly and forgotten just as fast. Elements in ads—be it a colour choice, a headline tweak, length of a shot, or the pacing of an edit—are constantly tested, revised and replaced. Video ads are designed for speed, performance and short attention spans.</p>
+                <p style="margin-bottom: 25px;">It is within this fast-paced advertising ecosystem that we must situate Artificial Intelligence, one of the most powerful and disruptive entrants the industry has encountered so far. With the rise of AI tools in video marketing, advertisers are increasingly relying on automation to streamline production, improve performance, and scale content across platforms.</p>
+                
+                <h3 style="font-size: 1.5rem; font-weight: 400; margin: 40px 0 20px 0; color: white;">What AI Does Well in Video Advertising</h3>
+                <p style="margin-bottom: 25px;">Without a doubt, AI has improved advertisement and marketing industries in terms of speed, scale, and efficiency. One of the most visible contributions of AI in video advertising lies in automated production workflows. Tasks that once required long editing cycles can now be handled rapidly through AI-assisted software. Tools streamline post-production by automating colour correction, object selection, and even rough cuts, allowing creative teams to focus their time on refining narratives rather than managing repetitive edits.</p>
+                <p style="margin-bottom: 25px;">Another area where AI adds tangible value is rapid content generation for low-stakes or functional video formats. Explainer videos, product demos, onboarding content, and internal communications are increasingly produced using AI-driven platforms. Beyond production, AI plays a crucial role in creative optimisation and performance testing. Video advertising increasingly relies on testing multiple variations of the same ad to determine what performs best across different audiences.</p>
+
+                <h3 style="font-size: 1.5rem; font-weight: 400; margin: 40px 0 20px 0; color: white;">Where AI Falls Short</h3>
+                <p style="margin-bottom: 25px;">While AI has proven effective in accelerating production and optimisation, its limitations become most visible when video advertising demands emotional coherence, cultural sensitivity, and narrative intent. These are precisely the areas where advertising moves beyond execution and into meaning-making, an arena where AI continues to struggle.</p>
+                <p style="margin-bottom: 25px;">Video ads often rely on emotional cues: warmth, nostalgia, humour, tension, to create memorability and brand affinity. AI systems can replicate elements of human emotion, but they cannot natively understand why a joke hits right or why a specific image evokes nostalgia.</p>
+            </div>
+        </div>
+    </div>
+
+    <div id="contact-section" class="scroll-section" style="opacity: 0; pointer-events: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; z-index: 60; background: transparent; overflow: hidden; display: flex; flex-direction: column; font-family: 'Montserrat', sans-serif;">
+        <!-- Header -->
+        <header style="position: absolute; top: 0; width: 100%; display: flex; justify-content: space-between; align-items: center; padding: 30px 60px; z-index: 100;">
+            <div class="header-left">
+                <a href="#" class="brand-home-trigger hover-target" style="font-family: 'Montserrat', sans-serif; font-size: 1.2rem; letter-spacing: 0.2em; color: white; text-transform: lowercase; font-weight: 400; text-decoration: none;">enso 8</a>
+            </div>
+            <div class="header-right" style="display: flex; align-items: center; gap: 40px;">
+                <nav style="display: flex; gap: 30px; font-size: 0.7rem; letter-spacing: 0.15em; color: white; text-transform: uppercase; font-weight: 500;">
+                    <a href="#" class="nav-link hover-target" data-target="about-section" style="text-decoration: none; color: inherit;">About Us</a>
+                    <a href="#" class="nav-link hover-target" data-target="portfolios-section" style="text-decoration: none; color: inherit;">Portfolio</a>
+                    <a href="#" class="nav-link hover-target" data-target="services-section" style="text-decoration: none; color: inherit;">Services</a>
+                    <a href="#" class="nav-link hover-target" data-target="blogs-section" style="text-decoration: none; color: inherit;">Blog</a>
+                </nav>
+                <a href="#" class="hover-target" style="border: 1px solid rgba(255,255,255,0.3); padding: 8px 20px; border-radius: 20px; color: white; text-decoration: none; font-size: 0.7rem; letter-spacing: 0.15em; text-transform: uppercase; display: flex; align-items: center; gap: 8px;">Hello <i class="fas fa-chevron-right" style="font-size: 0.6rem;"></i></a>
+            </div>
+        </header>
+
+        <main style="display: flex; width: 100%; height: 100%; padding: 0 60px; padding-top: 180px;">
+            <div class="contact-content-left" style="flex: 0 0 60%; display: flex; flex-direction: column; height: 100%; z-index: 10;">
+                
+                <!-- Text Content -->
+                <div class="contact-text-wrap" style="color: #ffffff; max-width: 800px;">
+                    <h2 class="contact-reveal" style="font-size: 1.5rem; line-height: 1.5; font-weight: 400; margin-bottom: 30px; letter-spacing: 1px;">
+                        Let's build something that<br>
+                        breaks through. Something that makes your audience stop, feel, and act.<br>
+                        Something that doesn't just fill space in their feed, but fills a need in their lives.
+                    </h2>
+                    
+                    <p class="contact-reveal" style="font-size: 1.2rem; line-height: 1.5; font-weight: 400; margin-bottom: 30px; letter-spacing: 1px;">
+                        Ready to tell a story that sells?
+                    </p>
+
+                    <p class="contact-reveal cta-line hover-target" style="font-size: 1.2rem; line-height: 1.5; font-weight: 400; letter-spacing: 1px; cursor: pointer; display: inline-block;">
+                        Let's talk over a cup of coffee.
+                    </p>
+                </div>
+            </div>
+
+            <!-- Right side is empty to allow video to show -->
+            <div style="flex: 0 0 40%;"></div>
+        </main>
+    </div>
+
+    <!-- Script Standardized (Works for both index.html direct open and localhost) -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <script src="./main-v2.js?v=7"></script>
+</body>
+</html>
