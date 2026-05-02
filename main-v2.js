@@ -10,59 +10,39 @@ const trigger = document.getElementById('experience-trigger');
 const stabilizedLogo = document.getElementById('stabilized-logo');
 
 // --- CUSTOM CURSOR SETUP ---
-const cursor = document.createElement('div');
-cursor.id = 'custom-cursor';
-document.body.appendChild(cursor);
+const cursorDot = document.createElement('div');
+cursorDot.id = 'custom-cursor-dot';
+const cursorRing = document.createElement('div');
+cursorRing.id = 'custom-cursor-ring';
+document.body.appendChild(cursorDot);
+document.body.appendChild(cursorRing);
 
 let mouseX = 0, mouseY = 0;
 let mouseX_raw = 0, mouseY_raw = 0;
+let ringX = 0, ringY = 0;
 let lastSparkleTime = 0;
 const mouseGlow = document.getElementById('mouse-glow');
 
-function createSparkle(x, y) {
-    const now = Date.now();
-    if (now - lastSparkleTime < 30) return; // Limit spawn rate (30ms)
-    lastSparkleTime = now;
+function updateCursor() {
+    // Smoother movement for the ring (lerp)
+    const lerpAmount = 0.15;
+    ringX += (mouseX_raw - ringX) * lerpAmount;
+    ringY += (mouseY_raw - ringY) * lerpAmount;
 
-    const sparkle = document.createElement('div');
-    sparkle.className = 'sparkle';
-    document.body.appendChild(sparkle);
+    cursorDot.style.left = mouseX_raw + 'px';
+    cursorDot.style.top = mouseY_raw + 'px';
+    
+    cursorRing.style.left = ringX + 'px';
+    cursorRing.style.top = ringY + 'px';
 
-    const size = Math.random() * 4 + 2;
-    const destX = x + (Math.random() - 0.5) * 60;
-    const destY = y + (Math.random() - 0.5) * 60;
-
-    gsap.set(sparkle, { 
-        left: x, 
-        top: y, 
-        width: size, 
-        height: size, 
-        opacity: 1, 
-        scale: 1,
-        rotation: Math.random() * 360
-    });
-
-    gsap.to(sparkle, {
-        left: destX,
-        top: destY,
-        opacity: 0,
-        scale: 0,
-        rotation: Math.random() * 180,
-        duration: Math.random() * 0.8 + 0.4,
-        ease: "power2.out",
-        onComplete: () => sparkle.remove()
-    });
+    requestAnimationFrame(updateCursor);
 }
+updateCursor();
 
 window.addEventListener('mousemove', (e) => {
     mouseX_raw = e.clientX;
     mouseY_raw = e.clientY;
     
-    cursor.style.left = e.clientX + 'px';
-    cursor.style.top = e.clientY + 'px';
-    
-    createSparkle(e.clientX, e.clientY);
-
     // Update mouse glows if exists
     if (mouseGlow) {
         gsap.to(mouseGlow, {
@@ -79,11 +59,14 @@ window.addEventListener('mousemove', (e) => {
 });
 
 // Interactive hover effects for cursor
-const hoverTargets = document.querySelectorAll('a, button, .hover-target');
-hoverTargets.forEach(el => {
-    el.addEventListener('mouseenter', () => cursor.classList.add('cursor-hover'));
-    el.addEventListener('mouseleave', () => cursor.classList.remove('cursor-hover'));
-});
+function initCursorHover() {
+    const hoverTargets = document.querySelectorAll('a, button, .hover-target, .portfolio-item, .member');
+    hoverTargets.forEach(el => {
+        el.addEventListener('mouseenter', () => document.body.classList.add('cursor-hover'));
+        el.addEventListener('mouseleave', () => document.body.classList.remove('cursor-hover'));
+    });
+}
+initCursorHover();
 
 
 function isVertical() {
@@ -107,7 +90,7 @@ function getVideoSrc(pageId, isReverse = false) {
     }
 
     if (pageId === 'portfolios') {
-        return isReverse ? './videos/horizontal utility reverse.mp4' : './videos/horizontal utility.mp4';
+        return ''; // No background video for portfolios
     }
 
     if (pageId === 'services') {
@@ -210,7 +193,7 @@ window.addEventListener('load', () => {
 });
 
 function initNavSystems() {
-    const navLinks = document.querySelectorAll('.nav-item');
+    const navLinks = document.querySelectorAll('.nav-item, .nav-link');
     
     navLinks.forEach(link => {
         link.addEventListener('click', (e) => {
@@ -232,6 +215,16 @@ initNavSystems();
 function startVideoTransition(pageId) {
     if (state === pageId) return;
     state = pageId;
+
+    // Fade out ANY currently active sections first
+    const sections = document.querySelectorAll('.scroll-section');
+    sections.forEach(sec => {
+        if (sec.id !== pageId + '-section') {
+            gsap.to(sec, { opacity: 0, duration: 0.3 });
+            sec.classList.remove('active');
+            sec.style.pointerEvents = 'none';
+        }
+    });
     
     // UI Out
     gsap.to("#hero-ui", { filter: "blur(12px)", opacity: 0, duration: 0.4, ease: "power2.inOut", onComplete: () => {
@@ -344,7 +337,7 @@ function startVideoTransition(pageId) {
                 if (portfolioSec) portfolioSec.scrollTop = 0;
                 
                 // Animate portfolio items entry
-                gsap.fromTo('.portfolio-showcase-item',
+                gsap.fromTo('.portfolio-item',
                     { opacity: 0, y: 60 },
                     { opacity: 1, y: 0, stagger: 0.15, duration: 0.8, ease: "power3.out", delay: 0.2 }
                 );
@@ -428,7 +421,7 @@ function executeFinalReverse() {
 
     // Play reverse video
     let reversePageId = state;
-    if (state !== 'services' && state !== 'contact' && state !== 'blogs') {
+    if (state !== 'services' && state !== 'contact' && state !== 'blogs' && state !== 'portfolios') {
         reversePageId = 'about';
     }
     const reverseSrc = getVideoSrc(reversePageId, true); 
@@ -587,3 +580,172 @@ if (closeBtn) {
         detailOverlay.classList.remove('active');
     });
 }
+
+// --- FRAGMENT ANIMATION ENGINE ---
+class FragmentAnimation {
+    constructor(canvasId, imageSrc) {
+        this.canvas = document.getElementById(canvasId);
+        this.ctx = this.canvas.getContext('2d', { willReadFrequently: true });
+        this.image = new Image();
+        this.image.src = imageSrc;
+        this.particles = [];
+        this.isLoaded = false;
+        
+        this.image.onload = () => {
+            this.isLoaded = true;
+            this.initParticles();
+        };
+
+        window.addEventListener('resize', () => this.resize());
+        this.resize();
+    }
+
+    resize() {
+        this.canvas.width = 1000;
+        this.canvas.height = 1000;
+    }
+
+    initParticles() {
+        const tempCanvas = document.createElement('canvas');
+        const tempCtx = tempCanvas.getContext('2d');
+        const size = 300;
+        tempCanvas.width = size;
+        tempCanvas.height = size;
+        
+        tempCtx.drawImage(this.image, 0, 0, size, size);
+        const imageData = tempCtx.getImageData(0, 0, size, size).data;
+        
+        this.particles = [];
+        const step = 4; // Particle density
+        
+        for (let y = 0; y < size; y += step) {
+            for (let x = 0; x < size; x += step) {
+                const index = (y * size + x) * 4;
+                const alpha = imageData[index + 3];
+                
+                if (alpha > 128) {
+                    this.particles.push({
+                        x: x * 3 + 50, // Scale up and center
+                        y: y * 3 + 50,
+                        originX: x * 3 + 50,
+                        originY: y * 3 + 50,
+                        vx: (Math.random() - 0.5) * 10,
+                        vy: (Math.random() - 0.5) * 10,
+                        size: Math.random() * 2 + 1,
+                        color: `rgba(255, 255, 255, ${alpha / 255})`
+                    });
+                }
+            }
+        }
+    }
+
+    explode() {
+        if (!this.isLoaded) return;
+        gsap.to(this.particles, {
+            x: (i, t) => t.x + (Math.random() - 0.5) * 800,
+            y: (i, t) => t.y + (Math.random() - 0.5) * 800,
+            opacity: 0,
+            duration: 2.5,
+            ease: "power4.out",
+            stagger: { amount: 0.5, from: "center" }
+        });
+        this.animate();
+    }
+
+    assemble() {
+        if (!this.isLoaded) return;
+        this.particles.forEach(p => {
+            p.x = p.originX + (Math.random() - 0.5) * 1000;
+            p.y = p.originY + (Math.random() - 0.5) * 1000;
+        });
+        gsap.to(this.particles, {
+            x: (i, t) => t.originX,
+            y: (i, t) => t.originY,
+            duration: 2,
+            ease: "power3.out",
+            stagger: { amount: 0.5, from: "center" }
+        });
+        this.animate();
+    }
+
+    animate() {
+        this.ctx.clearRect(0, 0, this.canvas.width, this.canvas.height);
+        this.particles.forEach(p => {
+            this.ctx.fillStyle = p.color;
+            this.ctx.fillRect(p.x, p.y, p.size, p.size);
+        });
+        if (gsap.isTweening(this.particles)) {
+            requestAnimationFrame(() => this.animate());
+        }
+    }
+}
+
+// const logoFragments = new FragmentAnimation('fragment-canvas', './logo1.png');
+
+// --- PORTFOLIO INTERACTION ENGINE ---
+function initPortfolioSystem() {
+    const portfolioItems = document.querySelectorAll('.portfolio-item');
+    
+    portfolioItems.forEach(item => {
+        const video = item.querySelector('.portfolio-video');
+        
+        item.addEventListener('mouseenter', () => {
+            video.play();
+            gsap.to(video, { filter: 'grayscale(0) brightness(1)', duration: 0.8 });
+        });
+        
+        item.addEventListener('mouseleave', () => {
+            video.pause();
+            gsap.to(video, { filter: 'grayscale(0.5) brightness(0.6)', duration: 0.8 });
+        });
+    });
+
+    // Parallax Grid Movement
+    window.addEventListener('mousemove', (e) => {
+        if (state !== 'portfolios') return;
+        
+        const moveX = (e.clientX - window.innerWidth / 2) / 50;
+        const moveY = (e.clientY - window.innerHeight / 2) / 50;
+        
+        portfolioItems.forEach(item => {
+            const factor = parseFloat(item.getAttribute('data-parallax')) || 0.05;
+            gsap.to(item, {
+                x: moveX * factor * 50,
+                y: moveY * factor * 50,
+                duration: 1.5,
+                ease: "power2.out"
+            });
+        });
+    });
+}
+
+// Update playIntro to include fragment dissolution
+const originalPlayIntro = playIntro;
+playIntro = function() {
+    originalPlayIntro();
+    // After a delay, dissolve the logo fragments
+    setTimeout(() => {
+        // if (logoFragments.isLoaded) {
+        //     logoFragments.assemble();
+        //     setTimeout(() => {
+        //         logoFragments.explode();
+        //         gsap.to('#stabilized-logo', { opacity: 0, duration: 1.5, ease: "power2.inOut" });
+        //     }, 3000);
+        // }
+    }, 1500);
+};
+
+// Update startVideoTransition for Portfolios
+const originalStartVideoTransition = startVideoTransition;
+startVideoTransition = function(pageId) {
+    originalStartVideoTransition(pageId);
+    
+    if (pageId === 'portfolios') {
+        initPortfolioSystem();
+        // Logo explode effect when entering portfolio
+        // if (logoFragments.isLoaded) {
+        //     logoFragments.assemble();
+        //     setTimeout(() => logoFragments.explode(), 500);
+        // }
+    }
+};

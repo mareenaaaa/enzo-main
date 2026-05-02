@@ -33,11 +33,12 @@
     </div>
     <div id="center-glow"></div>
     <div id="mouse-glow"></div>
-    <div class="grain"></div>
+    <!-- <div class="grain"></div> -->
     
     <div id="experience-trigger" style="cursor: default;">
         <div id="hero-ui" class="hero-center">
             <img id="stabilized-logo" class="logo-enso" src="./logo1.png" alt="Enso 8" style="pointer-events: none;">
+            <!-- <canvas id="fragment-canvas" style="position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); pointer-events: none; z-index: 2;"></canvas> -->
         </div>
     </div>
 
@@ -57,11 +58,12 @@
     <div id="about-section" class="scroll-section" style="opacity: 0; pointer-events: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; z-index: 50; background: transparent; overflow-y: auto; overflow-x: hidden;">
         <header style="position: absolute; top: 0; width: 100%; display: flex; justify-content: space-between; align-items: center; padding: 20px 60px; z-index: 100; font-family: 'Montserrat', sans-serif;">
             <div class="header-left">
-                <a href="#" class="brand-home-trigger hover-target" style="font-family: 'Montserrat', sans-serif; font-size: 1.1rem; letter-spacing: 0.1em; color: white; text-transform: lowercase; font-weight: 500; text-decoration: none;">enso 8</a>
+                <a href="#" class="brand-home-trigger hover-target" style="font-family: 'Montserrat', sans-serif; font-size: 1.5rem; letter-spacing: 0.05em; color: white; text-transform: lowercase; font-weight: 700; text-decoration: none;">enso8</a>
             </div>
             <div class="header-right" style="display: flex; align-items: center; gap: 40px;">
-                <nav style="display: flex; gap: 30px; font-size: 0.7rem; letter-spacing: 0.1em; color: white; text-transform: capitalize; font-weight: 500;">
-                    <a href="#" class="nav-link hover-target" data-target="about-section" style="text-decoration: none; color: inherit;">About Us</a>
+                <nav style="display: flex; gap: 30px; font-size: 0.7rem; letter-spacing: 0.15em; color: white; text-transform: uppercase; font-weight: 500;">
+                    <a href="#" class="brand-home-trigger hover-target" style="text-decoration: none; color: inherit;">Home</a>
+                    <a href="#" class="nav-link hover-target" data-target="about-section" style="text-decoration: none; color: inherit; border-bottom: 1px solid var(--neon-blue);">About Us</a>
                     <a href="#" class="nav-link hover-target" data-target="services-section" style="text-decoration: none; color: inherit;">Services</a>
                     <a href="#" class="nav-link hover-target" data-target="portfolios-section" style="text-decoration: none; color: inherit;">Portfolio</a>
                     <a href="#" class="nav-link hover-target" data-target="blogs-section" style="text-decoration: none; color: inherit;">Blogs</a>
@@ -129,14 +131,16 @@
         <div class="services-text-overlay">
             <header style="position: absolute; top: 0; width: 100%; display: flex; justify-content: space-between; align-items: center; padding: 20px 60px; z-index: 100; font-family: 'Montserrat', sans-serif; pointer-events: auto;">
                 <div class="header-left">
-                    <a href="#" class="brand-home-trigger hover-target" style="font-family: 'Montserrat', sans-serif; font-size: 1.1rem; letter-spacing: 0.1em; color: white; text-transform: lowercase; font-weight: 500; text-decoration: none;">enso 8</a>
+                    <a href="#" class="brand-home-trigger hover-target" style="font-family: 'Montserrat', sans-serif; font-size: 1.5rem; letter-spacing: 0.05em; color: white; text-transform: lowercase; font-weight: 700; text-decoration: none;">enso8</a>
                 </div>
                 <div class="header-right" style="display: flex; align-items: center; gap: 40px;">
-                    <nav style="display: flex; gap: 30px; font-size: 0.7rem; letter-spacing: 0.1em; color: white; text-transform: capitalize; font-weight: 500;">
-                        <a href="#" class="nav-item hover-target" data-target="about-section" style="text-decoration: none; color: inherit;">About Us</a>
-                        <a href="#" class="nav-item hover-target" data-target="portfolios-section" style="text-decoration: none; color: inherit;">Portfolio</a>
-                        <a href="#" class="nav-item hover-target" data-target="blogs-section" style="text-decoration: none; color: inherit;">Blogs</a>
-                        <a href="#" class="nav-item hover-target" data-target="contact-section" style="text-decoration: none; color: inherit;">Contact</a>
+                    <nav style="display: flex; gap: 30px; font-size: 0.7rem; letter-spacing: 0.15em; color: white; text-transform: uppercase; font-weight: 500;">
+                        <a href="#" class="brand-home-trigger hover-target" style="text-decoration: none; color: inherit;">Home</a>
+                        <a href="#" class="nav-link hover-target" data-target="about-section" style="text-decoration: none; color: inherit;">About Us</a>
+                        <a href="#" class="nav-link hover-target" data-target="services-section" style="text-decoration: none; color: inherit; border-bottom: 1px solid var(--neon-blue);">Services</a>
+                        <a href="#" class="nav-link hover-target" data-target="portfolios-section" style="text-decoration: none; color: inherit;">Portfolio</a>
+                        <a href="#" class="nav-link hover-target" data-target="blogs-section" style="text-decoration: none; color: inherit;">Blogs</a>
+                        <a href="#" class="nav-link hover-target" data-target="contact-section" style="text-decoration: none; color: inherit;">Contact</a>
                     </nav>
                 </div>
             </header>
@@ -178,83 +182,304 @@
     <div id="portfolios-section" class="scroll-section" style="opacity: 0; pointer-events: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; z-index: 50; background: #000; overflow-y: auto; overflow-x: hidden; padding: 120px 0 100px 0;">
         <header style="position: absolute; top: 0; width: 100%; display: flex; justify-content: space-between; align-items: center; padding: 20px 60px; z-index: 100; font-family: 'Montserrat', sans-serif;">
             <div class="header-left">
-                <a href="#" class="brand-home-trigger hover-target" style="font-family: 'Montserrat', sans-serif; font-size: 1.1rem; letter-spacing: 0.1em; color: white; text-transform: lowercase; font-weight: 500; text-decoration: none;">enso 8</a>
+                <a href="#" class="brand-home-trigger hover-target" style="font-family: 'Montserrat', sans-serif; font-size: 1.5rem; letter-spacing: 0.05em; color: white; text-transform: lowercase; font-weight: 700; text-decoration: none;">enso8</a>
             </div>
             <div class="header-right" style="display: flex; align-items: center; gap: 40px;">
-                <nav style="display: flex; gap: 30px; font-size: 0.7rem; letter-spacing: 0.1em; color: white; text-transform: capitalize; font-weight: 500;">
+                <nav style="display: flex; gap: 30px; font-size: 0.7rem; letter-spacing: 0.15em; color: white; text-transform: uppercase; font-weight: 500;">
+                    <a href="#" class="brand-home-trigger hover-target" style="text-decoration: none; color: inherit;">Home</a>
                     <a href="#" class="nav-link hover-target" data-target="about-section" style="text-decoration: none; color: inherit;">About Us</a>
                     <a href="#" class="nav-link hover-target" data-target="services-section" style="text-decoration: none; color: inherit;">Services</a>
-                    <a href="#" class="nav-link hover-target" data-target="portfolios-section" style="text-decoration: none; color: inherit;">Portfolio</a>
+                    <a href="#" class="nav-link hover-target" data-target="portfolios-section" style="text-decoration: none; color: inherit; border-bottom: 1px solid var(--neon-blue);">Portfolio</a>
                     <a href="#" class="nav-link hover-target" data-target="blogs-section" style="text-decoration: none; color: inherit;">Blogs</a>
                     <a href="#" class="nav-link hover-target" data-target="contact-section" style="text-decoration: none; color: inherit;">Contact</a>
                 </nav>
-
             </div>
         </header>
 
-        <div class="portfolio-container" style="max-width: 1100px; margin: 0 auto; padding: 0 40px;">
-            <div class="portfolio-showcase-item" style="display: flex; align-items: center; justify-content: space-between; gap: 80px; margin-bottom: 25vh; opacity: 1;">
-                <div class="project-info" style="flex: 1.2; opacity: 1;">
-                    <div class="project-tags" style="font-family: 'Montserrat', sans-serif; font-size: 0.6rem; letter-spacing: 0.3em; color: var(--neon-blue); text-transform: uppercase; margin-bottom: 15px;">UI/UX • PRODUCT DESIGN</div>
-                    <h2 style="font-family: 'Montserrat', sans-serif; font-size: 2.2rem; margin-bottom: 25px; color: white; letter-spacing: 2px;">JBL M3 MAX</h2>
-                    <p style="font-family: 'Montserrat', sans-serif; font-size: 0.95rem; line-height: 1.7; color: rgba(255,255,255,0.6); margin-bottom: 35px; max-width: 450px;">
-                        A premium mobile interface designed for the next generation of audio control. We focused on tactile feedback and fluid animations to match JBL's sonic excellence.
-                    </p>
-                    <a href="#" class="hover-target" style="font-family: 'Montserrat', sans-serif; font-size: 0.7rem; letter-spacing: 0.2em; color: white; text-decoration: none; border-bottom: 1px solid rgba(255,255,255,0.2); padding-bottom: 5px;">VIEW CASE STUDY &rarr;</a>
+        <div class="portfolio-container" style="max-width: 1600px; margin: 0 auto; padding: 0 60px;">
+            <div class="portfolio-grid">
+                <!-- 1. Audi -->
+                <div class="portfolio-item hover-target large" data-parallax="0.05">
+                    <div class="portfolio-media">
+                        <video loop muted playsinline class="portfolio-video">
+                            <source src="./muhammed port/LIVE STREAMING/Embrace a new chapter  Audi Q8 Sportback e-tron - Audi Malaysia (1080p, h264).mp4" type="video/mp4">
+                        </video>
+                        <div class="portfolio-overlay">
+                            <div class="portfolio-info">
+                                <h3 class="project-title">Audi</h3>
+                            </div>
+                        </div>
+                    </div>
                 </div>
-                <div class="project-visual" style="flex: 1; display: flex; justify-content: flex-end; opacity: 1;">
-                    <div class="phone-mockup-wrapper" style="position: relative; width: 280px; height: 570px;">
-                        <div class="phone-frame" style="position: absolute; inset: 0; border: 12px solid #1a1a1a; border-radius: 40px; box-shadow: 0 50px 100px rgba(0,0,0,0.8), 0 0 20px rgba(0,240,255,0.1); z-index: 2; pointer-events: none;"></div>
-                        <div class="phone-screen" style="position: absolute; inset: 12px; border-radius: 30px; overflow: hidden; background: #000; z-index: 1;">
-                            <video autoplay muted loop playsinline style="width: 100%; height: 100%; object-fit: cover;">
-                                <source src="./videos/vertical utility loop.mp4" type="video/mp4">
-                            </video>
+
+                <!-- 2. Nissan -->
+                <div class="portfolio-item hover-target tall" data-parallax="0.07">
+                    <div class="portfolio-media">
+                        <video loop muted playsinline class="portfolio-video">
+                            <source src="./muhammed port/DIT/All-New Nissan X-Trail - 2023 - Nissan Middle East (1080p, h264).mp4" type="video/mp4">
+                        </video>
+                        <div class="portfolio-overlay">
+                            <div class="portfolio-info">
+                                <h3 class="project-title">Nissan</h3>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 3. Adidas -->
+                <div class="portfolio-item hover-target" data-parallax="0.05">
+                    <div class="portfolio-media">
+                        <video loop muted playsinline class="portfolio-video">
+                            <source src="./PORTFOLIO FOR WEBSITE/Adidas x cult collab ad (1).MP4" type="video/mp4">
+                        </video>
+                        <div class="portfolio-overlay">
+                            <div class="portfolio-info">
+                                <h3 class="project-title">Adidas</h3>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 4. Jbl -->
+                <div class="portfolio-item hover-target tall" data-parallax="0.08">
+                    <div class="portfolio-media">
+                        <video loop muted playsinline class="portfolio-video">
+                            <source src="./PORTFOLIO FOR WEBSITE/JBL M3 HEADPHONES.mp4" type="video/mp4">
+                        </video>
+                        <div class="portfolio-overlay">
+                            <div class="portfolio-info">
+                                <h3 class="project-title">JBL</h3>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 5. Etihad Airways -->
+                <div class="portfolio-item hover-target span-2" data-parallax="0.1">
+                    <div class="portfolio-media">
+                        <video loop muted playsinline class="portfolio-video">
+                            <source src="./muhammed port/DIT/x2mate.com-Mission_ Reliably Punctual_ Etihad Airways Campaign-(1080p).mp4" type="video/mp4">
+                        </video>
+                        <div class="portfolio-overlay">
+                            <div class="portfolio-info">
+                                <h3 class="project-title">Etihad Airways</h3>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 6. Rolex -->
+                <div class="portfolio-item hover-target" data-parallax="0.04">
+                    <div class="portfolio-media">
+                        <video loop muted playsinline class="portfolio-video">
+                            <source src="./muhammed port/DIT/Rolex presents_ Hannah Mills – Making Waves.mp4" type="video/mp4">
+                        </video>
+                        <div class="portfolio-overlay">
+                            <div class="portfolio-info">
+                                <h3 class="project-title">Rolex</h3>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 7. Emirates airlines -->
+                <div class="portfolio-item hover-target" data-parallax="0.06">
+                    <div class="portfolio-media">
+                        <video loop muted playsinline class="portfolio-video">
+                            <source src="./muhammed port/DIT/Rolex presents_ Hannah Mills – Making Waves.mp4" type="video/mp4">
+                        </video>
+                        <div class="portfolio-overlay">
+                            <div class="portfolio-info">
+                                <h3 class="project-title">Emirates Airlines</h3>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 8. Tata -->
+                <div class="portfolio-item hover-target large" data-parallax="0.09">
+                    <div class="portfolio-media">
+                        <video loop muted playsinline class="portfolio-video">
+                            <source src="./videos/tata.mp4" type="video/mp4">
+                        </video>
+                        <div class="portfolio-overlay">
+                            <div class="portfolio-info">
+                                <h3 class="project-title">Tata</h3>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 9. Damac -->
+                <div class="portfolio-item hover-target" data-parallax="0.06">
+                    <div class="portfolio-media">
+                        <video loop muted playsinline class="portfolio-video">
+                            <source src="./muhammed port/ONLINE EDIT/damac_noisy_neighbour_v1 (1080p).mp4" type="video/mp4">
+                        </video>
+                        <div class="portfolio-overlay">
+                            <div class="portfolio-info">
+                                <h3 class="project-title">Damac</h3>
+                                <p style="font-size: 0.7rem; opacity: 0.7; margin-top: 5px;">Real Estate Developers</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 10. Meraas -->
+                <div class="portfolio-item hover-target" data-parallax="0.07">
+                    <div class="portfolio-media">
+                        <video loop muted playsinline class="portfolio-video">
+                            <source src="./muhammed port/ONSET EDIT/Central Park at City Walk _ Urban Energy Meets Exclusive Luxury _ Apartments in Dubai _ Meraas.mp4" type="video/mp4">
+                        </video>
+                        <div class="portfolio-overlay">
+                            <div class="portfolio-info">
+                                <h3 class="project-title">Meraas</h3>
+                                <p style="font-size: 0.7rem; opacity: 0.7; margin-top: 5px;">Real Estate Developers</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 11. Department of economy and tourism dubai -->
+                <div class="portfolio-item hover-target span-2" data-parallax="0.1">
+                    <div class="portfolio-media">
+                        <video loop muted playsinline class="portfolio-video">
+                            <source src="./muhammed port/ONLINE EDIT/det_japan_v1 (2160p).mp4" type="video/mp4">
+                        </video>
+                        <div class="portfolio-overlay">
+                            <div class="portfolio-info">
+                                <h3 class="project-title">Department of Economy and Tourism Dubai</h3>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 12. Department of culture and tourism abu dhabi -->
+                <div class="portfolio-item hover-target" data-parallax="0.05">
+                    <div class="portfolio-media">
+                        <video loop muted playsinline class="portfolio-video">
+                            <source src="./muhammed port/ONSET EDIT/DCT_Global_60s_16x9_ENG_230923_1.mp4" type="video/mp4">
+                        </video>
+                        <div class="portfolio-overlay">
+                            <div class="portfolio-info">
+                                <h3 class="project-title">Department of Culture and Tourism Abu Dhabi</h3>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 13. Du -->
+                <div class="portfolio-item hover-target" data-parallax="0.06">
+                    <div class="portfolio-media">
+                        <video loop muted playsinline class="portfolio-video">
+                            <source src="./muhammed port/DIT/الشبكة اللّي تفهمك - The network that gets you - The du Channel.mp4" type="video/mp4">
+                        </video>
+                        <div class="portfolio-overlay">
+                            <div class="portfolio-info">
+                                <h3 class="project-title">Du</h3>
+                                <p style="font-size: 0.7rem; opacity: 0.7; margin-top: 5px;">Telecommunication Providers</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 14. Mashreq -->
+                <div class="portfolio-item hover-target large" data-parallax="0.11">
+                    <div class="portfolio-media">
+                        <video loop muted playsinline class="portfolio-video">
+                            <source src="./videos/mashreq.mp4" type="video/mp4">
+                        </video>
+                        <div class="portfolio-overlay">
+                            <div class="portfolio-info">
+                                <h3 class="project-title">Mashreq</h3>
+                                <p style="font-size: 0.7rem; opacity: 0.7; margin-top: 5px;">Bank</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 15. Cultfit -->
+                <div class="portfolio-item hover-target" data-parallax="0.09">
+                    <div class="portfolio-media">
+                        <video loop muted playsinline class="portfolio-video">
+                            <source src="./PORTFOLIO FOR WEBSITE/CULT FIT MASSAGE GUN 2.mp4" type="video/mp4">
+                        </video>
+                        <div class="portfolio-overlay">
+                            <div class="portfolio-info">
+                                <h3 class="project-title">Cultfit</h3>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 16. Clickon -->
+                <div class="portfolio-item hover-target" data-parallax="0.04">
+                    <div class="portfolio-media">
+                        <video loop muted playsinline class="portfolio-video">
+                            <source src="./PORTFOLIO FOR WEBSITE/CLICK ON WASHING MACHINE.mp4" type="video/mp4">
+                        </video>
+                        <div class="portfolio-overlay">
+                            <div class="portfolio-info">
+                                <h3 class="project-title">Clickon</h3>
+                                <p style="font-size: 0.7rem; opacity: 0.7; margin-top: 5px;">Washing Machine</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 17. Prestige -->
+                <div class="portfolio-item hover-target tall" data-parallax="0.08">
+                    <div class="portfolio-media">
+                        <video loop muted playsinline class="portfolio-video">
+                            <source src="./PORTFOLIO FOR WEBSITE/Prestige kitchenware.mov" type="video/mp4">
+                        </video>
+                        <div class="portfolio-overlay">
+                            <div class="portfolio-info">
+                                <h3 class="project-title">Prestige</h3>
+                                <p style="font-size: 0.7rem; opacity: 0.7; margin-top: 5px;">Cookware</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 18. Infinix -->
+                <div class="portfolio-item hover-target" data-parallax="0.06">
+                    <div class="portfolio-media">
+                        <video loop muted playsinline class="portfolio-video">
+                            <source src="./muhammed port/EDIT/COMMERCIAL/infinix_note_40 (1080p).mp4" type="video/mp4">
+                        </video>
+                        <div class="portfolio-overlay">
+                            <div class="portfolio-info">
+                                <h3 class="project-title">Infinix</h3>
+                                <p style="font-size: 0.7rem; opacity: 0.7; margin-top: 5px;">Smartphone</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 19. French Avenue -->
+                <div class="portfolio-item hover-target span-2" data-parallax="0.1">
+                    <div class="portfolio-media">
+                        <video loop muted playsinline class="portfolio-video">
+                            <source src="./PORTFOLIO FOR WEBSITE/french avenue Jasmere/FJ_Teaser.mp4" type="video/mp4">
+                        </video>
+                        <div class="portfolio-overlay">
+                            <div class="portfolio-info">
+                                <h3 class="project-title">French Avenue</h3>
+                            </div>
                         </div>
                     </div>
                 </div>
             </div>
 
-            <div class="portfolio-showcase-item" style="display: flex; align-items: center; justify-content: space-between; gap: 80px; margin-bottom: 25vh; opacity: 1; flex-direction: row-reverse;">
-                <div class="project-info" style="flex: 1.2; opacity: 1;">
-                    <div class="project-tags" style="font-family: 'Montserrat', sans-serif; font-size: 0.6rem; letter-spacing: 0.3em; color: var(--neon-blue); text-transform: uppercase; margin-bottom: 15px;">APP DESIGN • E-COMMERCE</div>
-                    <h2 style="font-family: 'Montserrat', sans-serif; font-size: 2.2rem; margin-bottom: 25px; color: white; letter-spacing: 2px;">CLIKON SMART</h2>
-                    <p style="font-family: 'Montserrat', sans-serif; font-size: 0.95rem; line-height: 1.7; color: rgba(255,255,255,0.6); margin-bottom: 35px; max-width: 450px;">
-                        Redefining home appliance interaction through a minimal and intuitive mobile ecosystem. Smart living, simplified for the modern household.
-                    </p>
-                    <a href="#" class="hover-target" style="font-family: 'Montserrat', sans-serif; font-size: 0.7rem; letter-spacing: 0.2em; color: white; text-decoration: none; border-bottom: 1px solid rgba(255,255,255,0.2); padding-bottom: 5px;">VIEW CASE STUDY &rarr;</a>
+            <footer class="portfolio-footer">
+                <div class="footer-socials">
+                    <a href="#" class="hover-target"><i class="fab fa-facebook-f"></i></a>
+                    <a href="#" class="hover-target"><i class="fab fa-instagram"></i></a>
+                    <a href="#" class="hover-target"><i class="fab fa-twitter"></i></a>
+                    <a href="#" class="hover-target"><i class="fab fa-whatsapp"></i></a>
                 </div>
-                <div class="project-visual" style="flex: 1; display: flex; justify-content: flex-start; opacity: 1;">
-                    <div class="phone-mockup-wrapper" style="position: relative; width: 280px; height: 570px;">
-                        <div class="phone-frame" style="position: absolute; inset: 0; border: 12px solid #1a1a1a; border-radius: 40px; box-shadow: 0 50px 100px rgba(0,0,0,0.8), 0 0 20px rgba(0,240,255,0.1); z-index: 2; pointer-events: none;"></div>
-                        <div class="phone-screen" style="position: absolute; inset: 12px; border-radius: 30px; overflow: hidden; background: #000; z-index: 1;">
-                            <video autoplay muted loop playsinline style="width: 100%; height: 100%; object-fit: cover;">
-                                <source src="./videos/vertical utility loop.mp4" type="video/mp4">
-                            </video>
-                        </div>
-                    </div>
-                </div>
-            </div>
-
-            <div class="portfolio-showcase-item" style="display: flex; align-items: center; justify-content: space-between; gap: 80px; margin-bottom: 25vh; opacity: 1;">
-                <div class="project-info" style="flex: 1.2; opacity: 1;">
-                    <div class="project-tags" style="font-family: 'Montserrat', sans-serif; font-size: 0.6rem; letter-spacing: 0.3em; color: var(--neon-blue); text-transform: uppercase; margin-bottom: 15px;">BRANDING • ADVERTISING</div>
-                    <h2 style="font-family: 'Montserrat', sans-serif; font-size: 2.2rem; margin-bottom: 25px; color: white; letter-spacing: 2px;">ADIDAS X CULT</h2>
-                    <p style="font-family: 'Montserrat', sans-serif; font-size: 0.95rem; line-height: 1.7; color: rgba(255,255,255,0.6); margin-bottom: 35px; max-width: 450px;">
-                        A high-octane collaboration between sport and lifestyle. We created a visually aggressive digital campaign that pushed the boundaries of traditional urban athletics.
-                    </p>
-                    <a href="#" class="hover-target" style="font-family: 'Montserrat', sans-serif; font-size: 0.7rem; letter-spacing: 0.2em; color: white; text-decoration: none; border-bottom: 1px solid rgba(255,255,255,0.2); padding-bottom: 5px;">VIEW CASE STUDY &rarr;</a>
-                </div>
-                <div class="project-visual" style="flex: 1; display: flex; justify-content: flex-end; opacity: 1;">
-                    <div class="phone-mockup-wrapper" style="position: relative; width: 280px; height: 570px;">
-                        <div class="phone-frame" style="position: absolute; inset: 0; border: 12px solid #1a1a1a; border-radius: 40px; box-shadow: 0 50px 100px rgba(0,0,0,0.8), 0 0 20px rgba(0,240,255,0.1); z-index: 2; pointer-events: none;"></div>
-                        <div class="phone-screen" style="position: absolute; inset: 12px; border-radius: 30px; overflow: hidden; background: #000; z-index: 1;">
-                            <video autoplay muted loop playsinline style="width: 100%; height: 100%; object-fit: cover;">
-                                <source src="./videos/vertical utility loop.mp4" type="video/mp4">
-                            </video>
-                        </div>
-                    </div>
-                </div>
-            </div>
+            </footer>
         </div>
     </div>
 
@@ -262,10 +487,11 @@
     <div id="team-section" class="scroll-section" style="opacity: 0; pointer-events: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; z-index: 60; background: #000; overflow: hidden; display: flex; flex-direction: column; align-items: center; justify-content: center; font-family: 'Montserrat', sans-serif;">
         <header style="position: absolute; top: 0; width: 100%; display: flex; justify-content: space-between; align-items: center; padding: 20px 60px; z-index: 100;">
             <div class="header-left">
-                <a href="#" class="brand-home-trigger hover-target" style="font-family: 'Montserrat', sans-serif; font-size: 1.1rem; letter-spacing: 0.1em; color: white; text-transform: lowercase; font-weight: 500; text-decoration: none;">enso 8</a>
+                <a href="#" class="brand-home-trigger hover-target" style="font-family: 'Montserrat', sans-serif; font-size: 1.5rem; letter-spacing: 0.05em; color: white; text-transform: lowercase; font-weight: 700; text-decoration: none;">enso8</a>
             </div>
             <div class="header-right" style="display: flex; align-items: center; gap: 40px;">
-                <nav style="display: flex; gap: 30px; font-size: 0.7rem; letter-spacing: 0.1em; color: white; text-transform: capitalize; font-weight: 500;">
+                <nav style="display: flex; gap: 30px; font-size: 0.7rem; letter-spacing: 0.15em; color: white; text-transform: uppercase; font-weight: 500;">
+                    <a href="#" class="brand-home-trigger hover-target" style="text-decoration: none; color: inherit;">Home</a>
                     <a href="#" class="nav-link hover-target" data-target="about-section" style="text-decoration: none; color: inherit;">About Us</a>
                     <a href="#" class="nav-link hover-target" data-target="services-section" style="text-decoration: none; color: inherit;">Services</a>
                     <a href="#" class="nav-link hover-target" data-target="portfolios-section" style="text-decoration: none; color: inherit;">Portfolio</a>
@@ -362,15 +588,16 @@
     <div id="blogs-section" class="scroll-section" style="opacity: 0; pointer-events: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; z-index: 50; background: radial-gradient(circle at bottom left, #2a0a4a 0%, #000000 60%); overflow-y: auto; overflow-x: hidden; padding-bottom: 100px;">
         <header style="position: absolute; top: 0; width: 100%; display: flex; justify-content: space-between; align-items: center; padding: 40px 60px; z-index: 100; font-family: 'Montserrat', sans-serif;">
             <div class="header-left">
-                <a href="#" class="brand-home-trigger hover-target" style="font-family: 'Montserrat', sans-serif; font-size: 1.8rem; letter-spacing: 0.15em; color: white; text-transform: lowercase; font-weight: 300; text-decoration: none;">enso 8</a>
+                <a href="#" class="brand-home-trigger hover-target" style="font-family: 'Montserrat', sans-serif; font-size: 1.5rem; letter-spacing: 0.05em; color: white; text-transform: lowercase; font-weight: 700; text-decoration: none;">enso8</a>
             </div>
             <div class="header-right" style="display: flex; align-items: center; gap: 40px;">
-                <nav style="display: flex; gap: 30px; font-size: 0.7rem; letter-spacing: 0.1em; color: white; text-transform: uppercase; font-weight: 500;">
-                    <a href="#" class="nav-item hover-target" data-target="about-section" style="text-decoration: none; color: inherit;">About Us</a>
-                    <a href="#" class="nav-item hover-target" data-target="services-section" style="text-decoration: none; color: inherit;">Services</a>
-                    <a href="#" class="nav-item hover-target" data-target="portfolios-section" style="text-decoration: none; color: inherit;">Portfolio</a>
-                    <a href="#" class="nav-item hover-target" data-target="blogs-section" style="text-decoration: none; color: inherit; opacity: 1; color: var(--neon-blue);">Blogs</a>
-                    <a href="#" class="nav-item hover-target" data-target="contact-section" style="text-decoration: none; color: inherit;">Contact</a>
+                <nav style="display: flex; gap: 30px; font-size: 0.7rem; letter-spacing: 0.15em; color: white; text-transform: uppercase; font-weight: 500;">
+                    <a href="#" class="brand-home-trigger hover-target" style="text-decoration: none; color: inherit;">Home</a>
+                    <a href="#" class="nav-link hover-target" data-target="about-section" style="text-decoration: none; color: inherit;">About Us</a>
+                    <a href="#" class="nav-link hover-target" data-target="services-section" style="text-decoration: none; color: inherit;">Services</a>
+                    <a href="#" class="nav-link hover-target" data-target="portfolios-section" style="text-decoration: none; color: inherit;">Portfolio</a>
+                    <a href="#" class="nav-link hover-target" data-target="blogs-section" style="text-decoration: none; color: inherit; border-bottom: 1px solid var(--neon-blue);">Blogs</a>
+                    <a href="#" class="nav-link hover-target" data-target="contact-section" style="text-decoration: none; color: inherit;">Contact</a>
                 </nav>
 
             </div>
@@ -491,16 +718,18 @@
         <!-- Header -->
         <header style="position: absolute; top: 0; width: 100%; display: flex; justify-content: space-between; align-items: center; padding: 30px 60px; z-index: 100;">
             <div class="header-left">
-                <a href="#" class="brand-home-trigger hover-target" style="font-family: 'Montserrat', sans-serif; font-size: 1.2rem; letter-spacing: 0.2em; color: white; text-transform: lowercase; font-weight: 400; text-decoration: none;">enso 8</a>
+                <a href="#" class="brand-home-trigger hover-target" style="font-family: 'Montserrat', sans-serif; font-size: 1.5rem; letter-spacing: 0.05em; color: white; text-transform: lowercase; font-weight: 700; text-decoration: none;">enso8</a>
             </div>
             <div class="header-right" style="display: flex; align-items: center; gap: 40px;">
                 <nav style="display: flex; gap: 30px; font-size: 0.7rem; letter-spacing: 0.15em; color: white; text-transform: uppercase; font-weight: 500;">
+                    <a href="#" class="brand-home-trigger hover-target" style="text-decoration: none; color: inherit;">Home</a>
                     <a href="#" class="nav-link hover-target" data-target="about-section" style="text-decoration: none; color: inherit;">About Us</a>
-                    <a href="#" class="nav-link hover-target" data-target="portfolios-section" style="text-decoration: none; color: inherit;">Portfolio</a>
                     <a href="#" class="nav-link hover-target" data-target="services-section" style="text-decoration: none; color: inherit;">Services</a>
-                    <a href="#" class="nav-link hover-target" data-target="blogs-section" style="text-decoration: none; color: inherit;">Blog</a>
+                    <a href="#" class="nav-link hover-target" data-target="portfolios-section" style="text-decoration: none; color: inherit;">Portfolio</a>
+                    <a href="#" class="nav-link hover-target" data-target="blogs-section" style="text-decoration: none; color: inherit;">Blogs</a>
+                    <a href="#" class="nav-link hover-target" data-target="contact-section" style="text-decoration: none; color: inherit; border-bottom: 1px solid var(--neon-blue);">Contact</a>
                 </nav>
-                <a href="#" class="hover-target" style="border: 1px solid rgba(255,255,255,0.3); padding: 8px 20px; border-radius: 20px; color: white; text-decoration: none; font-size: 0.7rem; letter-spacing: 0.15em; text-transform: uppercase; display: flex; align-items: center; gap: 8px;">Hello <i class="fas fa-chevron-right" style="font-size: 0.6rem;"></i></a>
+
             </div>
         </header>
 
@@ -532,6 +761,6 @@
 
     <!-- Script Standardized (Works for both index.html direct open and localhost) -->
     <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
-    <script src="./main-v2.js?v=7"></script>
+    <script src="./main-v2.js?v=11"></script>
 </body>
 </html>
